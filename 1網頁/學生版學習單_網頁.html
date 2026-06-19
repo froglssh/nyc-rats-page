@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探究學習單：紐約鼠患的生態學探究</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5.0.0/index.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e8e8e8;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            color: #fff;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(0,150,255,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            color: #a0c4ff;
+            margin-bottom: 20px;
+        }
+
+        .header .main-question {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 1.05em;
+            color: #ffe082;
+            text-align: left;
+        }
+
+        .student-info {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .student-info span {
+            background: rgba(255,255,255,0.08);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            color: #ccc;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stage {
+            margin-bottom: 40px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .stage-header {
+            padding: 20px 28px;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stage-1 .stage-header {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: #c8e6c9;
+        }
+
+        .stage-2 .stage-header {
+            background: linear-gradient(135deg, #e65100, #f57c00);
+            color: #fff3e0;
+        }
+
+        .stage-3 .stage-header {
+            background: linear-gradient(135deg, #1565c0, #1e88e5);
+            color: #e3f2fd;
+        }
+
+        .stage-4 .stage-header {
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            color: #f3e5f5;
+        }
+
+        .stage-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: normal;
+        }
+
+        .stage-body {
+            padding: 28px;
+        }
+
+        .question {
+            margin-bottom: 28px;
+            padding: 24px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .question:last-child {
+            margin-bottom: 0;
+        }
+
+        .question-title {
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .q-number {
+            background: rgba(100, 181, 246, 0.2);
+            color: #90caf9;
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            white-space: nowrap;
+        }
+
+        .question-content {
+            font-size: 1.02em;
+            color: #d0d0d0;
+            padding-left: 4px;
+        }
+
+        .question-content p {
+            margin-bottom: 10px;
+        }
+
+        .sub-question {
+            margin: 12px 0;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            border-left: 3px solid #64b5f6;
+        }
+
+        .sub-question strong {
+            color: #90caf9;
+        }
+
+        .answer-hint {
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: rgba(76, 175, 80, 0.08);
+            border-radius: 6px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            font-size: 0.92em;
+            color: #a5d6a7;
+        }
+
+        .answer-hint::before {
+            content: "📝 參考答案：";
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(100, 181, 246, 0.15);
+            color: #90caf9;
+            font-weight: bold;
+        }
+
+        td {
+            background: rgba(255,255,255,0.02);
+            color: #d0d0d0;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .choices {
+            margin-top: 12px;
+        }
+
+        .choice {
+            padding: 8px 14px;
+            margin: 6px 0;
+            background: rgba(255,255,255,0.03);
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.06);
+            color: #d0d0d0;
+            font-size: 0.95em;
+        }
+
+        .choice:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(100, 181, 246, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #ce93d8;
+            margin: 24px 0 16px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(206, 147, 216, 0.3);
+        }
+
+        .reading-passage {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: rgba(255, 235, 59, 0.05);
+            border: 1px solid rgba(255, 235, 59, 0.15);
+            border-radius: 10px;
+            font-size: 0.97em;
+            color: #d0d0d0;
+            line-height: 2;
+        }
+
+        .reading-passage h4 {
+            color: #fff59d;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .experiment-table {
+            margin: 20px 0;
+        }
+
+        .experiment-table th {
+            background: rgba(156, 39, 176, 0.2);
+            color: #ce93d8;
+        }
+
+        .open-question {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(244, 67, 54, 0.05);
+            border: 1px solid rgba(244, 67, 54, 0.2);
+            border-radius: 10px;
+        }
+
+        .open-question .question-title {
+            color: #ef9a9a;
+        }
+
+        .hint-tag {
+            display: inline-block;
+            background: rgba(255, 152, 0, 0.15);
+            color: #ffcc80;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 12px;
+            }
+            .header h1 {
+                font-size: 1.6em;
+            }
+            .stage-body {
+                padding: 18px;
+            }
+            .question {
+                padding: 16px;
+            }
+            .student-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .highlight {
+            color: #ffd54f;
+            font-weight: bold;
+        }
+
+        .emphasis {
+            color: #80cbc4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🐀 探究學習單：紐約鼠患的生態學探究</h1>
+            <p class="subtitle">看YT學生物探究 — 生態學核心概念實戰應用</p>
+            <div class="main-question">
+                <strong>🔬 探究總問題：</strong>面對紐約市龐大的鼠患，為何「投放天敵」的生物防治策略注定失敗？根本的解決之道為何？
+            </div>
+            <div class="student-info">
+                <span>班級：_______</span>
+                <span>座號：_______</span>
+                <span>姓名：_______</span>
+            </div>
+        </div>
+
+        <!-- 第一階段 -->
+        <div class="stage stage-1">
+            <div class="stage-header">
+                📋 第一階段：觀察與問題解析
+                <span class="stage-badge">15 min</span>
+            </div>
+            <div class="stage-body">
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">Q1</span>
+                        「完美的老鼠天堂」
+                    </div>
+                    <div class="question-content">
+                        <p>影片 (01:25 - 02:30) 提到紐約市的「<span class="highlight">承載量 (K)</span>」極高。請依據影片內容，歸納紐約提供了哪些關鍵的「<span class="emphasis">限制因子</span>」，使其成為老鼠天堂？</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">Q2</span>
+                        「王者交替」
+                    </div>
+                    <div class="question-content">
+                        <p>紐約現今的優勢鼠種 (02:48)，是「<span class="highlight">河鼠</span>」(R. norvegicus)，牠取代了早期的「<span class="highlight">黑鼠</span>」(R. rattus)。請依據影片 (02:48 - 04:26) 內容，比較兩者的「<span class="emphasis">生態棲位 (Niche)</span>」差異：</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>物種</th>
+                                    <th>黑鼠 (R. rattus)</th>
+                                    <th>河鼠 (R. norvegicus)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>俗稱</td>
+                                    <td>屋鼠</td>
+                                    <td>褐鼠、水溝鼠</td>
+                                </tr>
+                                <tr>
+                                    <td>生態棲位（習性）</td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>競爭優勢</td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第二階段 -->
+        <div class="stage stage-2">
+            <div class="stage-header">
+                🔍 第二階段：假說評估與論證
+                <span class="stage-badge">20 min</span>
+            </div>
+            <div class="stage-body">
+                <div class="question" style="border-left: 4px solid #ff9800;">
+                    <div class="question-content">
+                        <p><strong style="color:#ffcc80;">核心探究問題：</strong>影片 (04:48) 提到「投放百萬天敵」的假說。這是一種「<span class="highlight">由上而下 (Top-down)</span>」的控制策略。請依據影片證據，批判性評估以下方案：</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">Q3</span>
+                        假說一：投放「貓」(Felis catus) (06:09 - 10:23)
+                    </div>
+                    <div class="question-content">
+                        <div class="sub-question">
+                            <p><strong>(a) 歷史案例：</strong>1960年代婆羅洲「空投貓咪」為何「成功」？</p>
+                            <div class="answer-hint">
+                                <strong>環境不同：</strong>當時婆羅洲村莊食物短缺。<br>
+                                <strong>物種不同：</strong>當時鼠患主角是體型較小、活動於地面的「黑鼠」。
+                            </div>
+                        </div>
+                        <div class="sub-question">
+                            <p><strong>(b) 紐約的生態錯配：</strong>為何在紐約投放貓會「失敗」？（請至少寫出三點）</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">Q4</span>
+                        假說二：投放「狗」(Canis lupus familiaris) (10:23 - 11:36)
+                    </div>
+                    <div class="question-content">
+                        <div class="sub-question">
+                            <p><strong>(a)</strong> 投放大量的狗為何也不可行？</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">Q5</span>
+                        假說三：投放「貓鼬」(Herpestidae family) (11:37 - 13:06)
+                    </div>
+                    <div class="question-content">
+                        <div class="sub-question">
+                            <p><strong>(a)</strong> 為何貓鼬方案被認為是「<span class="highlight">最糟糕的選項</span>」，甚至比貓或狗的風險更高？</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第三階段 -->
+        <div class="stage stage-3">
+            <div class="stage-header">
+                💡 第三階段：結論與建模
+                <span class="stage-badge">10 min</span>
+            </div>
+            <div class="stage-body">
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">Q6</span>
+                        建構根本解方 (14:20 - 15:25)
+                    </div>
+                    <div class="question-content">
+                        <p>既然「由上而下 (Top-down)」的天敵防治策略不可行，影片中的科學家認為「<span class="highlight">由下而上 (Bottom-up)</span>」的根本解方是什麼？</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">Q7</span>
+                        課後反思
+                    </div>
+                    <div class="question-content">
+                        <p>影片結尾 (15:06) 說，這個根本解方是「<span class="highlight">幾乎是不可能的任務</span>」。這給我們在解決複雜生態問題時什麼啟示？</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第四階段 -->
+        <div class="stage stage-4">
+            <div class="stage-header">
+                📝 第四階段：影片學習評量測驗
+                <span class="stage-badge">測驗</span>
+            </div>
+            <div class="stage-body">
+                <!-- 單選題 -->
+                <div class="section-title">一、單選題（共 2 題）</div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">1</span>
+                        （單選）根據影片，紐約鼠患問題最根本的生態學成因是什麼？
+                    </div>
+                    <div class="question-content">
+                        <div class="choices">
+                            <div class="choice">(A) 缺乏有效的天敵（如貓或猛禽）</div>
+                            <div class="choice">(B) 巨量的垃圾與老舊建築提供了極高的環境「承載量」(K)</div>
+                            <div class="choice">(C) 河鼠 (R. norvegicus) 的基因突變使其攻擊性特別強</div>
+                            <div class="choice">(D) 全球暖化導致紐約冬天不夠寒冷，使老鼠得以全年繁殖</div>
+                            <div class="choice">(E) 紐約地鐵系統的電磁波意外促進了老鼠的生長與繁殖</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">2</span>
+                        （單選）影片中提到，河鼠 (R. norvegicus) 取代了黑鼠 (R. rattus) 成為紐約的優勢鼠種。此一「物種競爭」的關鍵因素，最符合下列何種生態學概念？
+                    </div>
+                    <div class="question-content">
+                        <div class="choices">
+                            <div class="choice">(A) 棲地破碎化 (Habitat Fragmentation)</div>
+                            <div class="choice">(B) 生態棲位分化 (Niche Differentiation)</div>
+                            <div class="choice">(C) 關鍵物種 (Keystone Species) 的移除</div>
+                            <div class="choice">(D) 基因漂變 (Genetic Drift)</div>
+                            <div class="choice">(E) 寄生關係 (Parasitism)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 多選題 -->
+                <div class="section-title">二、多選題（共 2 題）</div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">3</span>
+                        （多選，應選 3 項）影片中探討了多種「生物防治」方案（投放天敵）。依據影片中的科學論證，下列哪些敘述是正確的？
+                    </div>
+                    <div class="question-content">
+                        <div class="choices">
+                            <div class="choice">(A) 投放貓鼬滅鼠的效率極低，因其為日行性，而河鼠為夜行性</div>
+                            <div class="choice">(B) 貓鼬是百大入侵物種，引入後會對鳥類、爬蟲類造成生態浩劫</div>
+                            <div class="choice">(C) 1960年代婆羅洲空投貓咪成功，證明貓在任何環境都是滅鼠的有效天敵</div>
+                            <div class="choice">(D) 紐約的貓因為有廚餘等「食物補貼」，大幅降低了牠們獵捕大型河鼠的動機</div>
+                            <div class="choice">(E) 投放犬隻是最佳方案，因為犬隻的嗅覺敏銳且具攻擊性</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">4</span>
+                        （多選，應選 4 項）關於控制老鼠族群的生態策略，下列哪些推論是合理的？
+                    </div>
+                    <div class="question-content">
+                        <div class="choices">
+                            <div class="choice">(A) 投放天敵（如貓、狗）是一種「由上而下」(Top-down) 的控制策略</div>
+                            <div class="choice">(B) 移除垃圾、改善建築結構是一種「由下而上」(Bottom-up) 的控制策略</div>
+                            <div class="choice">(C) 影片結論認為，Top-down 策略（投放天敵）是治標不治本的</div>
+                            <div class="choice">(D) 影片結論認為，Bottom-up 策略（管理限制因子）才是根本解方</div>
+                            <div class="choice">(E) 芝加哥的 "Cats at Work" 計畫，適合用於城市級別（如整個紐約市）的大規模滅鼠</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 閱讀素養探究題組 -->
+                <div class="section-title">三、閱讀素養探究題組</div>
+
+                <div class="reading-passage">
+                    <h4>📖 閱讀短文</h4>
+                    <p>影片中提到使用陷阱與毒餌的傳統方法失敗了，其中「毒餌」的失敗，很多時候與「<strong style="color:#fff59d;">抗藥性</strong>」的演化有關。</p>
+                    <p>1950年代起，一種名為「<strong style="color:#fff59d;">殺鼠靈</strong>」(Warfarin) 的抗凝血劑被廣泛用作老鼠藥。其作用機制是抑制體內「維生素 K 環氧化物還原酶」(VKOR) 的活性，使老鼠無法回收利用維生素 K，導致凝血功能異常、內出血死亡。</p>
+                    <p>然而，在 1960年代，科學家便發現了對殺鼠靈具「<strong style="color:#fff59d;">抗藥性</strong>」的河鼠 (R. norvegicus) 族群。後續研究證實，這源自於老鼠體內一個稱為 <strong style="color:#fff59d;">Vkorc1</strong> 的基因發生了「點突變」。這種突變改變了 VKOR 酶的結構，使其不再與殺鼠靈結合，因此老鼠即使攝取毒餌也能正常回收維生素 K。</p>
+                </div>
+
+                <div class="experiment-table">
+                    <p style="color:#ce93d8; font-weight:bold; margin-bottom:12px;">表一：不同族群老鼠餵食不同毒餌七天後的死亡率</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>實驗組別</th>
+                                <th>老鼠族群</th>
+                                <th>餵食餌劑</th>
+                                <th>初始數量（隻）</th>
+                                <th>7天後死亡率 (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1（控制組）</td>
+                                <td>一般敏感族群</td>
+                                <td>安慰劑（無毒）</td>
+                                <td>50</td>
+                                <td>0%</td>
+                            </tr>
+                            <tr>
+                                <td>2（實驗組）</td>
+                                <td>一般敏感族群</td>
+                                <td>殺鼠靈 (Warfarin)</td>
+                                <td>50</td>
+                                <td>98%</td>
+                            </tr>
+                            <tr>
+                                <td>3（實驗組）</td>
+                                <td>殺鼠靈抗藥性族群</td>
+                                <td>殺鼠靈 (Warfarin)</td>
+                                <td>50</td>
+                                <td>10%</td>
+                            </tr>
+                            <tr>
+                                <td>4（實驗組）</td>
+                                <td>殺鼠靈抗藥性族群</td>
+                                <td>新型藥劑 (Rodenticide-X)</td>
+                                <td>50</td>
+                                <td>95%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">5</span>
+                        （單選）根據短文，老鼠對「殺鼠靈」(Warfarin) 產生抗藥性的根本生物學機制是什麼？
+                    </div>
+                    <div class="question-content">
+                        <div class="choices">
+                            <div class="choice">(A) 老鼠透過學習，辨認並避開殺鼠靈的味道</div>
+                            <div class="choice">(B) 老鼠的免疫系統演化出能分解殺鼠靈的抗體</div>
+                            <div class="choice">(C) Vkorc1 基因發生突變，改變了 VKOR 酶的結構</div>
+                            <div class="choice">(D) 老鼠的肝臟演化出全新的維生素 K 合成路徑</div>
+                            <div class="choice">(E) 老鼠的消化道停止吸收殺鼠靈分子</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">
+                        <span class="q-number">6</span>
+                        （多選，應選 3 項）僅根據表一的實驗數據，下列哪些結論是合理的？
+                    </div>
+                    <div class="question-content">
+                        <div class="choices">
+                            <div class="choice">(A) 實驗用的安慰劑本身具有毒性</div>
+                            <div class="choice">(B) 殺鼠靈對於「一般敏感族群」具有極高的致死率</div>
+                            <div class="choice">(C)「殺鼠靈抗藥性族群」確實對殺鼠靈展現出明顯的存活優勢</div>
+                            <div class="choice">(D) 新型藥劑 (Rodenticide-X) 對於「殺鼠靈抗藥性族群」具有高致死率</div>
+                            <div class="choice">(E) 新型藥劑 (Rodenticide-X) 必定比殺鼠靈更適合用來清除「一般敏感族群」</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="open-question">
+                    <div class="question-title">
+                        <span class="q-number">7</span>
+                        （非選數據探究推理題）
+                    </div>
+                    <div class="question-content">
+                        <p>有位官員看完表一數據後，興奮地宣稱：「太好了！新型藥劑 (Rodenticide-X) 就是解決紐約鼠患的完美解方！我們只要全面改用這款新藥，就能一勞永逸。」</p>
+                        <p style="margin-top:12px;">請結合本課程影片的核心觀點以及短文中的「演化」概念，說明為何這位官員的結論可能過於樂觀？</p>
+                        <span class="hint-tag">💡 提示：天擇壓力</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🎓 探究學習單 — 紐約鼠患的生態學探究 | 看YT學生物</p>
+        </div>
+    </div>
+</body>
+</html>
+

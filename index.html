@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>看YT學探究：紐約鼠患｜臺北市麗山高中生物科林獻升老師製作</title>
+  <style>
+    :root {
+      --ink: #16201d;
+      --muted: #5b6a65;
+      --line: #d7ded6;
+      --paper: #fbfbf7;
+      --panel: #ffffff;
+      --green: #1f7a5c;
+      --teal: #167988;
+      --gold: #b88418;
+      --red: #b5473f;
+      --blue: #315f9b;
+      --shadow: 0 18px 48px rgba(28, 46, 38, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(31, 122, 92, .08), transparent 36%),
+        linear-gradient(240deg, rgba(49, 95, 155, .10), transparent 38%),
+        var(--paper);
+      line-height: 1.75;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      min-height: 82vh;
+      display: grid;
+      align-items: center;
+      padding: 32px clamp(18px, 4vw, 56px);
+      background:
+        linear-gradient(90deg, rgba(10, 21, 17, .78), rgba(10, 21, 17, .36) 58%, rgba(10, 21, 17, .08)),
+        url("../紐約鼠患影片資訊圖.png") center / cover no-repeat;
+      color: #fff;
+    }
+
+    .hero-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .72fr);
+      gap: 36px;
+      align-items: end;
+    }
+
+    .maker {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.42);
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+
+    h1 {
+      margin: 22px 0 14px;
+      font-size: clamp(2.35rem, 7vw, 5.8rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      color: rgba(255,255,255,.9);
+    }
+
+    .hero-actions, .resource-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid rgba(22,32,29,.18);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      border-radius: 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    }
+
+    .btn.dark {
+      background: #13221d;
+      color: #fff;
+      border-color: rgba(255,255,255,.2);
+    }
+
+    .quick-panel {
+      background: rgba(255,255,255,.92);
+      color: var(--ink);
+      padding: 22px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.7);
+    }
+
+    .quick-panel h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: var(--green);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: #f7faf7;
+      border-radius: 8px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--teal);
+      line-height: 1.2;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(251,251,247,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .nav-inner a {
+      white-space: nowrap;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .nav-inner a:hover {
+      background: #eaf3ee;
+      color: var(--green);
+    }
+
+    main {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 44px 0 72px;
+    }
+
+    section { margin: 0 0 42px; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.25;
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 520px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card, .concept, details, .media-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(28, 46, 38, .08);
+    }
+
+    .card { padding: 20px; }
+
+    .card h3, .concept h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--green);
+    }
+
+    .tagline {
+      display: inline-block;
+      margin: 0 0 10px;
+      color: #fff;
+      background: var(--green);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: .86rem;
+      font-weight: 800;
+    }
+
+    .concept {
+      padding: 18px;
+      border-top: 5px solid var(--green);
+    }
+
+    .concept:nth-child(2) { border-top-color: var(--teal); }
+    .concept:nth-child(3) { border-top-color: var(--gold); }
+    .concept:nth-child(4) { border-top-color: var(--red); }
+    .concept:nth-child(5) { border-top-color: var(--blue); }
+    .concept:nth-child(6) { border-top-color: #6b4d9a; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .media-box { overflow: hidden; }
+
+    .media-box iframe, .media-box img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      object-fit: cover;
+      background: #101a17;
+    }
+
+    .youtube-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #101a17;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .youtube-card img {
+      height: 100%;
+      opacity: .72;
+      transform: scale(1.02);
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .youtube-card:hover img {
+      opacity: .82;
+      transform: scale(1.05);
+    }
+
+    .youtube-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(9, 18, 15, .82), rgba(9, 18, 15, .24));
+      z-index: 1;
+    }
+
+    .youtube-play {
+      position: absolute;
+      inset: auto 22px 22px auto;
+      z-index: 2;
+      width: 72px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      color: #13221d;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+      box-shadow: 0 16px 32px rgba(0,0,0,.25);
+    }
+
+    .youtube-copy {
+      position: absolute;
+      left: 24px;
+      right: 116px;
+      bottom: 24px;
+      z-index: 2;
+    }
+
+    .youtube-copy strong {
+      display: block;
+      font-size: clamp(1.35rem, 3vw, 2.05rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .youtube-copy span {
+      display: block;
+      color: rgba(255,255,255,.86);
+      font-weight: 700;
+    }
+
+    .media-caption {
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: .95rem;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(28, 46, 38, .07);
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #eaf3ee;
+      color: #21473b;
+      font-weight: 900;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .moment {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--teal);
+      border-radius: 8px;
+    }
+
+    .time {
+      font-weight: 900;
+      color: var(--teal);
+    }
+
+    details {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 900;
+      color: var(--green);
+      background: #f3f8f5;
+      border-bottom: 1px solid var(--line);
+    }
+
+    details > div { padding: 16px 18px 18px; }
+
+    .answer {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #f4fbf7;
+      border-left: 4px solid var(--green);
+    }
+
+    .warning {
+      border-left: 5px solid var(--gold);
+      background: #fff8e6;
+    }
+
+    .resource {
+      display: flex;
+      flex-direction: column;
+      min-height: 168px;
+    }
+
+    .resource small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .resource a {
+      margin-top: auto;
+      color: var(--green);
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .resource a:hover { text-decoration: underline; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      nav, .hero-actions, .resource-actions, iframe { display: none; }
+      .site-header { min-height: auto; color: var(--ink); background: #fff; padding: 24px 0; }
+      .hero-inner, .grid-2, .grid-3, .media-grid { display: block; }
+      .card, .concept, details, table { box-shadow: none; break-inside: avoid; }
+      main { width: 100%; padding: 0; }
+    }
+
+    @media (max-width: 880px) {
+      .hero-inner, .grid-2, .grid-3, .media-grid { grid-template-columns: 1fr; }
+      .site-header { min-height: 78vh; }
+      .section-head { display: block; }
+      .section-note { margin-top: 8px; }
+      .moment { grid-template-columns: 1fr; }
+      th, td { display: block; width: 100%; }
+      th { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="hero-inner">
+      <div>
+        <div class="maker">臺北市麗山高中生物科林獻升老師製作</div>
+        <h1>看YT學探究：紐約鼠患</h1>
+        <p class="lead">以 YouTube 科普影片為起點，帶學生從「為什麼投放天敵會失敗？」一路推進到承載量、限制因子、生態棲位、物種競爭、都市治理與系統模型。這是一份可直接上課使用的整合教學網頁。</p>
+        <div class="hero-actions">
+          <a class="btn dark" href="https://youtu.be/TrIuxSpV2so?si=NHFdt2S7AWC5wlEL" target="_blank" rel="noopener">開啟 YouTube 影片</a>
+          <a class="btn" href="#materials">瀏覽全部素材</a>
+          <a class="btn" href="https://drive.google.com/file/d/1vOEsf8-x3f8acNzQK76mGxZZ7geXS0gK/view?usp=sharing">下載學生版 PDF</a>
+        </div>
+      </div>
+      <aside class="quick-panel">
+        <h2>課程快覽</h2>
+        <p>核心問題：面對紐約市龐大的鼠患，為何「投放天敵」的生物防治策略注定失敗？根本的解決之道為何？</p>
+        <div class="stat-grid">
+          <div class="stat"><strong>50 min</strong><span>一節課完整流程</span></div>
+          <div class="stat"><strong>4 段</strong><span>觀察、論證、建模、評量</span></div>
+          <div class="stat"><strong>7 題</strong><span>學生探究學習單</span></div>
+          <div class="stat"><strong>8+ 件</strong><span>PDF、DOCX、影片與圖片素材</span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav aria-label="頁面導覽">
+    <div class="nav-inner">
+      <a href="#video">影片入口</a>
+      <a href="#overview">課程定位</a>
+      <a href="#concepts">核心概念</a>
+      <a href="#flow">教學流程</a>
+      <a href="#worksheet">學習單</a>
+      <a href="#assessment">評量</a>
+      <a href="#extension">延伸探究</a>
+      <a href="#materials">素材庫</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="video">
+      <div class="section-head">
+        <h2>影片與主視覺</h2>
+        <p class="section-note">YouTube 影片以外部連結開啟；資訊圖直接取用資料夾內原始圖片。</p>
+      </div>
+      <div class="media-grid">
+        <div class="media-box">
+          <a class="youtube-card" href="https://youtu.be/TrIuxSpV2so?si=NHFdt2S7AWC5wlEL" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看紐約鼠患影片">
+            <img src="../紐約鼠患影片資訊圖.png" alt="紐約鼠患 YouTube 影片入口" />
+            <span class="youtube-copy">
+              <strong>前往 YouTube 觀看影片</strong>
+              <span>本頁以本機檔案開啟時，YouTube 嵌入播放器可能出現錯誤 153；請由此另開影片。</span>
+            </span>
+            <span class="youtube-play" aria-hidden="true">▶</span>
+          </a>
+          <div class="media-caption">YouTube：生物放大鏡 Takeshi 小剛，紐約將投放百萬大軍對抗鼠災。</div>
+        </div>
+        <div class="media-box">
+          <img src="../紐約鼠患影片資訊圖.png" alt="紐約鼠患影片資訊圖" />
+          <div class="media-caption">資料夾內資訊圖，可作為投影開場、學習單封面或課程摘要圖。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="section-head">
+        <h2>課程定位</h2>
+        <p class="section-note">依據教師版教案、學生版學習單與影片摘要整合。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tagline">設計理念</span>
+          <h3>用真實都市問題訓練論證與建模</h3>
+          <p>本課程呼應 108 課綱「生物探究與實作」中對論證與建模、系統思考的要求。學生不是做單一實驗操作，而是面對紐約鼠患這個複雜生態議題，蒐集影片中的二手資料，評估「投放天敵」等競爭性假說，並建構較合理的治理模型。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">探究主軸</span>
+          <h3>從直覺解方走向系統解方</h3>
+          <p>直覺會認為「老鼠太多，就增加貓、狗、貓鼬等天敵」。但影片與教案引導學生發現，紐約鼠患的根本原因是城市提供了大量食物與棲所，使環境承載量過高。真正的解方必須回到垃圾管理、建築縫隙與城市治理。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="concepts">
+      <div class="section-head">
+        <h2>核心概念地圖</h2>
+        <p class="section-note">把影片內容轉成可明確對應高中生物課本與探究能力的概念。</p>
+      </div>
+      <div class="grid-3">
+        <article class="concept">
+          <h3>承載量 K</h3>
+          <p>紐約每天產生大量垃圾，老舊建築、地鐵與下水道提供棲所，使老鼠族群可被環境支撐在高密度狀態。</p>
+        </article>
+        <article class="concept">
+          <h3>限制因子</h3>
+          <p>食物、棲所與氣候原本限制族群成長；當這些限制被城市生活方式解除，族群量便難以下降。</p>
+        </article>
+        <article class="concept">
+          <h3>生態棲位</h3>
+          <p>黑鼠偏好乾燥高處並擅長攀爬；河鼠偏好潮濕低處並擅長挖洞、游泳。都市地下化讓河鼠獲得優勢。</p>
+        </article>
+        <article class="concept">
+          <h3>Top-down 控制</h3>
+          <p>投放貓、狗、貓鼬屬於增加掠食者的由上而下策略，但在紐約會遇到食物補貼、棲地錯配、公共安全與入侵種風險。</p>
+        </article>
+        <article class="concept">
+          <h3>Bottom-up 管理</h3>
+          <p>管理垃圾、封閉食物來源、修補棲所，從資源端降低承載量，是影片與教案指向的根本治理方向。</p>
+        </article>
+        <article class="concept">
+          <h3>演化與抗藥性</h3>
+          <p>評量題組延伸到殺鼠靈與 Vkorc1 基因突變，讓學生理解單一毒餌可能造成天擇壓力與抗藥性演化。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-head">
+        <h2>影片時間軸</h2>
+        <p class="section-note">可直接作為播放暫停點與提問節奏。</p>
+      </div>
+      <div class="timeline">
+        <div class="moment"><div class="time">00:08-00:49</div><div><strong>引起動機：</strong>紐約鼠患嚴重性，提問「為什麼老鼠族群如此龐大？」</div></div>
+        <div class="moment"><div class="time">01:25-02:30</div><div><strong>完美的老鼠天堂：</strong>食物、棲所、氣候共同提高承載量。</div></div>
+        <div class="moment"><div class="time">02:48-04:26</div><div><strong>王者交替：</strong>黑鼠與河鼠的生態棲位差異，河鼠如何成為優勢鼠種。</div></div>
+        <div class="moment"><div class="time">04:48-13:06</div><div><strong>假說評估：</strong>投放貓、狗、貓鼬等天敵的可行性與生態風險。</div></div>
+        <div class="moment"><div class="time">14:20-15:25</div><div><strong>結論建模：</strong>回到 Bottom-up 的限制因子管理，思考垃圾、棲所與公共政策。</div></div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="section-head">
+        <h2>50 分鐘教學流程</h2>
+        <p class="section-note">依教師版教案整理成課堂操作表。</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>階段</th>
+            <th>時間</th>
+            <th>教師引導</th>
+            <th>學生活動</th>
+            <th>能力與概念</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>引起動機</td>
+            <td>5 分鐘</td>
+            <td>播放開頭，讓學生先猜測紐約老鼠數量龐大的原因。</td>
+            <td>自由回答、觀看影片、提出初步假說。</td>
+            <td>觀察與提出問題；都市生態現象。</td>
+          </tr>
+          <tr>
+            <td>問題解析</td>
+            <td>15 分鐘</td>
+            <td>引導學生把「垃圾多、棲所多、氣候適合」收斂到限制因子與承載量。</td>
+            <td>完成 Q1、Q2，比較黑鼠與河鼠的棲位差異。</td>
+            <td>承載量 K、限制因子、生態棲位、物種競爭。</td>
+          </tr>
+          <tr>
+            <td>探究活動</td>
+            <td>20 分鐘</td>
+            <td>提出「投放百萬天敵」假說，讓學生分組評估貓、狗、貓鼬。</td>
+            <td>依影片證據完成 Q3-Q5，練習科學論證。</td>
+            <td>規劃與研究、論證、Top-down 控制、生物防治。</td>
+          </tr>
+          <tr>
+            <td>結論統整</td>
+            <td>10 分鐘</td>
+            <td>比較 Top-down 與 Bottom-up，回扣限制因子管理。</td>
+            <td>完成 Q6、Q7，建構系統模型並反思公共政策。</td>
+            <td>建模、系統思考、跨領域治理。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="worksheet">
+      <div class="section-head">
+        <h2>學生探究學習單</h2>
+        <p class="section-note">保留學生作答空間，同時用展開區提供教師參考答案。</p>
+      </div>
+      <div class="grid-2">
+        <details open>
+          <summary>Q1 完美的老鼠天堂</summary>
+          <div>
+            <p>影片提到紐約市的承載量 K 極高。請依據影片內容，歸納紐約提供了哪些關鍵限制因子，使其成為老鼠天堂。</p>
+            <div class="answer">參考方向：人口密度高、餐廳多、每天產生大量垃圾；路邊垃圾文化讓廚餘易於取得；老舊建築、近 400 公里的地鐵系統與下水道提供棲所；相對潮濕且中度寒冷的冬季讓河鼠可全年活動。</div>
+          </div>
+        </details>
+        <details>
+          <summary>Q2 黑鼠與河鼠的生態棲位</summary>
+          <div>
+            <p>比較黑鼠 R. rattus 與河鼠 R. norvegicus 的棲位差異，並說明為何河鼠成為紐約優勢鼠種。</p>
+            <div class="answer">黑鼠擅長攀爬、偏好乾燥高處；河鼠擅長挖洞與游泳、偏好潮濕低處。紐約都市地下系統擴張，配合河鼠棲位，加上體型較大、攻擊性較強、耐寒，讓河鼠在競爭中勝出。</div>
+          </div>
+        </details>
+        <details>
+          <summary>Q3 投放貓為何失敗</summary>
+          <div>
+            <p>1960 年代婆羅洲空投貓咪為何成功？但在紐約投放貓又為何會失敗？</p>
+            <div class="answer">婆羅洲案例中食物短缺，鼠患主角多為較小、較易被貓捕食的黑鼠。紐約則有廚餘形成食物補貼，貓未必冒險獵捕大型河鼠；河鼠多在地下系統活動，與貓活動空間錯配；大量貓也可能轉向捕食鳥類與昆蟲。</div>
+          </div>
+        </details>
+        <details>
+          <summary>Q4 投放狗為何不可行</summary>
+          <div>
+            <p>投放大量的狗作為天敵控制鼠患，會遇到哪些問題？</p>
+            <div class="answer">有效捕鼠犬需要篩選與訓練，狗並不是城市中可大量投放的專職鼠類掠食者；未受控犬隻會造成交通、治安、公共衛生與動物福利問題，風險超過滅鼠效益。</div>
+          </div>
+        </details>
+        <details>
+          <summary>Q5 貓鼬為何是高風險方案</summary>
+          <div>
+            <p>為何貓鼬方案被認為比貓或狗更糟糕？</p>
+            <div class="answer">貓鼬多為日行性，河鼠多為夜行性，活動時間不重疊；歷史上夏威夷、斐濟等地引入貓鼬失敗後，反而獵食當地鳥類、爬蟲類與兩棲類，形成嚴重入侵種風險。</div>
+          </div>
+        </details>
+        <details>
+          <summary>Q6 根本解方與 Q7 課後反思</summary>
+          <div>
+            <p>既然投放天敵不可行，影片中的科學家認為根本解方是什麼？為何這又幾乎是不可能的任務？</p>
+            <div class="answer">根本解方是 Bottom-up 的限制因子管理：封閉垃圾、改善垃圾處理系統、修補建築縫隙並減少棲所。困難在於這不是單純生物問題，而是城市文化、公共政策、經濟成本與數百萬人行為改變的系統問題。</div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="assessment">
+      <div class="section-head">
+        <h2>影片學習評量</h2>
+        <p class="section-note">依資料夾內學生版與教師版內容整理，可作課後測驗或小組討論。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>單選題核心</h3>
+          <p>紐約鼠患的最根本成因不是缺乏天敵，而是巨量垃圾與老舊建築提供了極高的環境承載量。河鼠取代黑鼠的關鍵，則是生態棲位差異與都市地下系統的擴張。</p>
+          <p><strong>答案重點：</strong>承載量 K、生態棲位分化、物種競爭。</p>
+        </article>
+        <article class="card">
+          <h3>多選題核心</h3>
+          <p>投放天敵是 Top-down 控制；貓鼬因日行性與入侵風險而不適合；貓受到廚餘食物補貼，降低獵捕河鼠動機；芝加哥 Cats at Work 屬局部控制，不適合直接放大成城市級解方。</p>
+          <p><strong>答案重點：</strong>貓鼬風險、食物補貼、局部控制與城市尺度差異。</p>
+        </article>
+      </div>
+      <details style="margin-top:16px">
+        <summary>閱讀素養題：殺鼠靈抗藥性與天擇</summary>
+        <div>
+          <p>題組以 Vkorc1 基因點突變造成殺鼠靈 Warfarin 抗藥性為情境，引導學生判讀控制組、敏感族群、抗藥性族群與新型藥劑 Rodenticide-X 的死亡率。</p>
+          <div class="answer">教師版詳解指出：抗藥性根本機制是 Vkorc1 基因突變改變 VKOR 酶結構；新藥若成為單一壓力，也可能篩選出新的抗藥性個體。因此毒餌仍偏向治標，只要高承載量未被降低，鼠群仍可能恢復。</div>
+        </div>
+      </details>
+    </section>
+
+    <section id="extension">
+      <div class="section-head">
+        <h2>延伸探究：2025 紐約治理現況</h2>
+        <p class="section-note">依補充 PDF 摘要，讓學生把影片結論連到城市治理與政策評估。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card warning">
+          <h3>治理策略已走向綜合化</h3>
+          <p>補充資料整理出紐約近年的多管齊下策略：設置跨部門滅鼠職位、推動垃圾桶化、使用碳 monoxide 處理鼠穴、試行生育控制、利用檢查資料定位熱點，並結合社區投訴與公眾教育。</p>
+        </article>
+        <article class="card warning">
+          <h3>數據成功與社區感受不必然一致</h3>
+          <p>即使官方投訴數據下降，部分社區仍感受到鼠患猖獗，顯示城市級政策落地時會遇到區域差異、施工擾動、執法成本與居民行為改變等問題。</p>
+        </article>
+      </div>
+      <table style="margin-top:18px">
+        <thead>
+          <tr><th>策略</th><th>生物學連結</th><th>可討論問題</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>垃圾桶化</td><td>降低食物限制因子的解除程度，壓低承載量。</td><td>如果垃圾被封閉，老鼠族群量會立即下降嗎？還需要哪些配套？</td></tr>
+          <tr><td>生育控制</td><td>降低出生率，改變族群成長參數。</td><td>與毒餌相比，生育控制在倫理與成效上有何優缺點？</td></tr>
+          <tr><td>數據驅動檢查</td><td>以熱點地圖追蹤族群分布與棲地條件。</td><td>哪些資料可能低估或高估真實鼠患？</td></tr>
+          <tr><td>碳 monoxide 滅鼠</td><td>直接降低局部個體數，偏向短期 Top-down 壓制。</td><td>若食物與棲所不變，為何族群可能回復？</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="materials">
+      <div class="section-head">
+        <h2>資料夾素材庫</h2>
+        <p class="section-note">已把資料夾內所有主要文件、圖片、影片與既有網頁做成入口連結。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card resource"><h3>學生版學習單 DOCX</h3><small>可編輯 Word 檔</small><a href="https://drive.google.com/file/d/1BKe9xOp4easKv2nUpVqVOkWiuhYDFHJ4/view?usp=sharing">開啟檔案</a></article>
+        <article class="card resource"><h3>學生版學習單 PDF</h3><small>列印或發給學生</small><a href="https://drive.google.com/file/d/1vOEsf8-x3f8acNzQK76mGxZZ7geXS0gK/view?usp=sharing">開啟檔案</a></article>
+        <article class="card resource"><h3>教師版教案 DOCX</h3><small>含參考答案與教學設計</small><a href="https://drive.google.com/file/d/1FCJU1ZEzk6aE-04obL35H8MPGHTL8d9a/view?usp=sharing">開啟檔案</a></article>
+        <article class="card resource"><h3>教師版教案 PDF</h3><small>完整教師版文件</small><a href="https://drive.google.com/file/d/1CXhwg_ofxnrFq4tx0koOsef7Z9mF9j2O/view?usp=sharing">開啟檔案</a></article>
+        <article class="card resource"><h3>學生版網頁</h3><small>原始學生版 HTML</small><a href="https://drive.google.com/file/d/1ZRkBpfnm1AnI9rpD87R-rHfc3vlUpSi1/view?usp=sharing">開啟網頁</a></article>
+        <article class="card resource"><h3>教師版網頁</h3><small>原始教師版 HTML</small><a href="https://drive.google.com/file/d/1TWzoynuexNix9iQ8EtkKPzEUWV-m3iP0/view?usp=sharing">開啟網頁</a></article>
+        <article class="card resource"><h3>探究筆記簡報</h3><small>PDF 簡報素材</small><a href="https://drive.google.com/file/d/1GPNGGt-JM_8IRIm3r7sPGMdBU1jXXqDo/view?usp=sharing">開啟檔案</a></article>
+        <article class="card resource"><h3>地下王者簡報</h3><small>PDF 簡報素材</small><a href="https://drive.google.com/file/d/1zp1fqCHEUnvE415b301jtdQ2kBjKqbBK/view?usp=sharing">開啟檔案</a></article>
+        <article class="card resource"><h3>2025 補充資料</h3><small>紐約鼠患 felo PDF</small><a href="https://drive.google.com/file/d/1gPo8i_GB01T_7ebvvMF6x4XJ97_5TFqQ/view?usp=sharing">開啟檔案</a></article>
+        <article class="card resource"><h3>影片資訊圖</h3><small>PNG 圖片素材</small><a href="https://drive.google.com/file/d/1cBT1NVR6BdueC6Nrj4VYlZaneowxsBVL/view?usp=sharing">開啟圖片</a></article>
+        <article class="card resource"><h3>網頁版 PDF</h3><small>既有學生版與教師版 PDF</small><a href="https://drive.google.com/file/d/1gcM6ogjYCsYv_pXEdkEzG2Ge2FueY7ZB/view?usp=sharing">學生版 PDF</a><a href="https://drive.google.com/file/d/12OWlzsZLwWFK4VFGeanHZPQGop0U6v71/view?usp=sharing">教師版 PDF</a></article>
+      </div>
+      <div class="resource-actions">
+        <a class="btn" href="#video">回到影片</a>
+        <a class="btn dark" href="https://youtu.be/TrIuxSpV2so?si=NHFdt2S7AWC5wlEL" target="_blank" rel="noopener">YouTube 影片</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      看YT學探究：紐約鼠患｜臺北市麗山高中生物科林獻升老師製作｜整合資料來源：本資料夾內 DOCX、PDF、HTML、PNG 與指定 YouTube 影片。
+    </footer>
+  </main>
+</body>
+</html>
